@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: mentormind
+      POSTGRES_USER: mentormind
+      POSTGRES_PASSWORD: mentormind
+    ports:
+      - "5432:5432"
+    volumes:
+      - mentormind-postgres:/var/lib/postgresql/data
+
+volumes:
+  mentormind-postgres:
