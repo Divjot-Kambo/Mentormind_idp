@@ -165,10 +165,13 @@ app.add_middleware(CORSMiddleware, allow_origins=[FRONTEND_ORIGIN], allow_creden
 
 if __package__:
     from .ai_tutor import initialize_tutor_storage, tutor_router
+    from .notes_resources import initialize_resource_storage, resources_router
 else:
     from ai_tutor import initialize_tutor_storage, tutor_router
+    from notes_resources import initialize_resource_storage, resources_router
 
 app.include_router(tutor_router)
+app.include_router(resources_router)
 
 
 @app.on_event("startup")
@@ -179,6 +182,11 @@ def create_tables() -> None:
 @app.on_event("startup")
 def create_tutor_tables() -> None:
     initialize_tutor_storage()
+
+
+@app.on_event("startup")
+def create_resource_tables() -> None:
+    initialize_resource_storage()
 
 
 @app.get("/api/health")

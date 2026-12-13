@@ -5,6 +5,7 @@ import PlaceholderRoutePage from "./pages/PlaceholderRoutePage";
 import AuthPlaceholderPage from "./pages/AuthPlaceholderPage";
 import AimTrackerPage from "./pages/AimTrackerPage";
 import AITutorPage from "./pages/AITutorPage";
+import NotesResourcesPage from "./pages/NotesResourcesPage";
 
 export default function App() {
   return (
@@ -48,7 +49,7 @@ export default function App() {
       />
       <Route
         path="/resources"
-        element={<PlaceholderRoutePage moduleName="Notes & Resources" />}
+        element={<NotesResourcesPage />}
       />
       <Route
         path="/analytics"
